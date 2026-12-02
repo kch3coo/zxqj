@@ -24,3 +24,4 @@
   - `frontend-slides`
   - `frontend-slide-remotion`
   - `remotion`
+  - [`business-flowchart`](通用/business-flowchart/SKILL.md)（业务流程图）

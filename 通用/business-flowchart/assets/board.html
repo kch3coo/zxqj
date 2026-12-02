@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>业务流程图</title>
+<style>
+/* BOARD_CSS */
+</style>
+</head>
+<body>
+<div id="workspace">
+  <header>
+    <h1 id="title"></h1>
+    <nav id="views" aria-label="画板视图"></nav>
+  </header>
+  <div id="toolbar" role="group" aria-label="画板工具">
+    <button id="edit-card" type="button" data-edit disabled>编辑卡片</button>
+    <button id="connect" type="button" data-edit aria-pressed="false">连线</button>
+    <button id="undo" type="button" data-edit>撤销</button>
+    <button id="redo" type="button" data-edit>重做</button>
+    <button id="minus" type="button" aria-label="缩小">−</button>
+    <output id="scale" aria-label="缩放比例"></output>
+    <button id="plus" type="button" aria-label="放大">+</button>
+    <button id="actual" type="button">100%</button>
+    <button id="fit" type="button">适应画布</button>
+    <button id="directory" type="button">卡片目录</button>
+    <button id="export" type="button" data-edit>导出 JSON</button>
+  </div>
+  <div id="edge-toolbar" role="group" aria-label="连线编辑" data-edit hidden>
+    <label>连线标注 <input id="inline-edge-label"></label>
+    <button id="inline-save-label" type="button">保存标注</button>
+    <button id="add-bend" type="button">添加折点</button>
+    <button id="delete-bend" type="button" disabled>删除所选折点</button>
+    <button id="reset-route" type="button">恢复自动走线</button>
+    <button id="edge-details" type="button">连线设置</button>
+  </div>
+  <p id="status" role="status"></p>
+  <div id="viewport" tabindex="0" aria-label="交互画布" aria-describedby="shortcuts">
+    <div id="stage">
+      <div id="board">
+        <svg id="edges" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div id="cards"></div>
+        <div id="card-shots"></div>
+        <svg id="edge-handles" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+        <input id="graph-label-input" type="text" aria-label="编辑连线标注" autocomplete="off" hidden>
+      </div>
+    </div>
+  </div>
+  <footer id="shortcuts">滚轮缩放 · 拖动空白处平移 · 双指缩放 · 画布聚焦后用方向键平移</footer>
+</div>
+<dialog id="details" aria-labelledby="details-title">
+  <div class="dialog-head"><h2 id="details-title">卡片目录</h2><form method="dialog"><button>关闭</button></form></div>
+  <label>搜索 <input id="search" autofocus type="search" placeholder="卡片、字段或说明"></label>
+  <div id="detail-grid"><nav id="results" aria-label="搜索结果"></nav><section id="detail"></section></div>
+</dialog>
+<dialog id="card-editor" aria-labelledby="card-editor-title">
+  <div class="dialog-head"><h2 id="card-editor-title">编辑卡片</h2><form method="dialog"><button>取消</button></form></div>
+  <form id="card-form">
+    <div class="edit-grid">
+      <label>标题 <input name="title" id="card-title-input" required autofocus></label>
+      <label>分组 <input name="group" id="card-group"></label>
+      <label class="wide">说明 <textarea name="description" id="card-description" rows="3"></textarea></label>
+      <label id="card-rows-label" class="wide">卡片内容（每行一项） <textarea name="rows" id="card-rows" rows="4"></textarea></label>
+      <label>横坐标 X <input name="x" id="card-x" type="number" step="any" required></label>
+      <label>纵坐标 Y <input name="y" id="card-y" type="number" step="any" required></label>
+    </div>
+    <button type="submit">保存卡片</button>
+  </form>
+</dialog>
+<dialog id="relation" aria-labelledby="relation-title">
+  <div class="dialog-head"><h2 id="relation-title">关系详情</h2><form method="dialog"><button>关闭</button></form></div>
+  <p id="relation-ends"></p>
+  <form id="relation-tools" data-edit>
+    <div class="edit-grid">
+      <label class="wide">连线标签 <input id="edge-label" autofocus></label>
+      <label>起点卡片 <select id="edge-from"></select></label>
+      <label>终点卡片 <select id="edge-to"></select></label>
+      <label>起点接入边 <select id="edge-from-port"></select></label>
+      <label>终点接入边 <select id="edge-to-port"></select></label>
+    </div>
+    <button id="save-label" type="submit">保存连线</button>
+    <button id="remove-edge" type="button">删除自定义连线</button>
+  </form>
+</dialog>
+<dialog id="screenshot-dialog" aria-labelledby="screenshot-title">
+  <div class="dialog-head">
+    <div>
+      <p id="screenshot-group" hidden></p>
+      <h2 id="screenshot-title"></h2>
+    </div>
+    <div class="screenshot-tools">
+      <label id="screenshot-picker" hidden>截图 <select id="screenshot-select"></select></label>
+      <button id="screenshot-zoom" type="button" aria-pressed="false">放大截图</button>
+      <form method="dialog"><button autofocus>关闭</button></form>
+    </div>
+  </div>
+  <div id="screenshot-view">
+    <figure id="screenshot-figure">
+      <figcaption id="screenshot-caption" hidden></figcaption>
+      <button id="screenshot-image-button" type="button" aria-label="放大截图">
+        <img id="screenshot-image" alt="">
+      </button>
+      <p id="screenshot-error" role="status" hidden>这张截图无法显示。</p>
+    </figure>
+  </div>
+</dialog>
+<script id="board-data" type="application/json">/* BOARD_DATA */</script>
+<script>
+/* BOARD_JS */
+</script>
+</body>
+</html>
