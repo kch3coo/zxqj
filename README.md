@@ -10,6 +10,8 @@
 当前包含：
 
 - 开发
+  - `interrogate`
+  - `correct`
   - `effy-release-deploy`
   - `mysql-db-compare-upgrade`
   - `yudao-port-isolation`

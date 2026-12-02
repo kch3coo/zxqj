@@ -1,0 +1,4 @@
+interface:
+  display_name: "Correct 规则沉淀"
+  short_description: "把反复出现的开发错误转为有正反例验证的项目约束、检查或回归。"
+  default_prompt: "使用 $correct 把这个反复出现的问题变成可验证的规则。"

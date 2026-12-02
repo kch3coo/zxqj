@@ -1,0 +1,4 @@
+interface:
+  display_name: "Interrogate 代码审查"
+  short_description: "只读审查代码改动，按规则和证据报告回归、风险及验证缺口。"
+  default_prompt: "使用 $interrogate 审查这次改动，列出有证据的问题。"
