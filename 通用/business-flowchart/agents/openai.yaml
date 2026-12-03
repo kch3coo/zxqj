@@ -1,4 +1,4 @@
 interface:
   display_name: "业务流程图"
-  short_description: "生成可交互的独立 HTML 业务流程图、模块关系图和数据库 ER 图"
+  short_description: "生成可交互的 HTML 业务流程图、模块关系图和 ER 图，支持访客留言与框选备注"
   default_prompt: "用 $business-flowchart 根据我提供的业务步骤生成一份可离线打开的 HTML 业务流程图。"

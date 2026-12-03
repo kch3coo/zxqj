@@ -164,8 +164,9 @@ def embed_screenshots(model, directory):
                 images[src] = shot["src"] = WEBP_URI + base64.b64encode(payload).decode("ascii")
 
 
-def build(model):
-    encoded = json.dumps(model, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+def build(model, *, review=False):
+    document = {**model, "review": review}
+    encoded = json.dumps(document, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     # Prevent input text from ending the embedded JSON block.
     encoded = encoded.replace("<", "\\u003c")
     replacements = {
@@ -173,8 +174,11 @@ def build(model):
         "BOARD_CSS": (ASSETS / "board.css").read_text(encoding="utf-8"),
         "BOARD_JS": (ASSETS / "board.js").read_text(encoding="utf-8"),
     }
+    for slot, filename in {"REVIEW_HTML": "review.html", "REVIEW_CSS": "review.css", "REVIEW_JS": "review.js"}.items():
+        replacements[slot] = (ASSETS / filename).read_text(encoding="utf-8") if review else ""
     template = (ASSETS / "board.html").read_text(encoding="utf-8")
-    return re.sub(r"/\* (BOARD_DATA|BOARD_CSS|BOARD_JS) \*/", lambda token: replacements[token[1]], template)
+    return re.sub(r"/\* (BOARD_DATA|BOARD_CSS|BOARD_JS|REVIEW_CSS|REVIEW_JS) \*/|<!-- (REVIEW_HTML) -->",
+                  lambda token: replacements[token[1] or token[2]], template)
 
 
 def main():
@@ -182,14 +186,15 @@ def main():
     parser.add_argument("model", type=Path, help="输入 JSON")
     parser.add_argument("output", type=Path, help="输出 HTML")
     parser.add_argument("--read-only", action="store_true", help="生成只读分享版")
+    parser.add_argument("--review", action="store_true", help="生成支持访客留言和框选备注的评审版")
     args = parser.parse_args()
     try:
         model = json.loads(args.model.read_text(encoding="utf-8"))
         validate(model)
         embed_screenshots(model, args.model.parent)
-        if args.read_only:
+        if args.read_only or args.review:
             model["readOnly"] = True
-        result = build(model)
+        result = build(model, review=args.review)
         with args.output.open("x", encoding="utf-8") as output:
             output.write(result)
     except (OSError, ValueError) as exc:

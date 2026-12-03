@@ -170,6 +170,7 @@ function graphPoint(clientX, clientY) {
 function setZoom(value) {
   zoom = Math.max(.04, Math.min(2.5, value));
   board.style.transform = 'scale(' + zoom + ')';
+  if (data.review) board.style.setProperty('--review-scale-inverse', 1 / zoom);
   $('stage').style.width = width * zoom + 'px';
   $('stage').style.height = height * zoom + 'px';
   $('scale').value = Math.round(zoom * 100) + '%';
