@@ -27,3 +27,4 @@
   - `frontend-slide-remotion`
   - `remotion`
   - [`business-flowchart`](通用/business-flowchart/SKILL.md)（业务流程图）
+  - [`caveman`](skill/通用/caveman/SKILL.md)（精简回复，保留技术细节）
