@@ -1,37 +1,33 @@
 {
-  "id": "bookshop-example",
-  "title": "书店 · 业务流程图",
+  "id": "bookshop-single-board",
+  "title": "书店 · 业务流程与数据",
   "views": [
     {
-      "id": "schema",
-      "title": "数据库 ER",
-      "kind": "er",
+      "id": "bookshop",
+      "title": "购书流程与订单表",
+      "kind": "model",
       "nodes": [
-        {"id": "reader", "title": "读者", "name": "reader", "group": "账户",
+        {"id": "browse", "title": "浏览书目", "group": "读者", "rows": ["搜索书籍", "查看库存和售价"], "x": 48, "y": 264},
+        {"id": "checkout", "title": "下单", "group": "交易", "rows": ["选择配送方式", "提交订单"], "x": 408, "y": 264,
+         "screenshots": [{"src": "checkout.webp", "caption": "确认订单页面 · 示例"}]},
+        {"id": "fulfillment", "title": "仓库发货", "group": "仓储", "rows": ["备货", "交给快递"], "x": 768, "y": 264},
+        {"id": "pickup", "title": "门店自提", "group": "门店", "rows": ["备货并通知读者", "核销取书码"], "x": 408, "y": 48},
+        {"id": "stock-alert", "title": "登记到货提醒", "group": "缺货处理", "rows": ["记录所需书籍", "补货后通知读者"], "x": 48, "y": 48},
+        {"id": "reader", "title": "读者", "name": "reader", "group": "账户", "x": 48, "y": 480,
          "fields": [{"name": "id", "type": "BIGINT", "keys": ["PK"]}, {"name": "email", "type": "VARCHAR(255)"}]},
-        {"id": "orders", "title": "订单", "name": "orders", "group": "交易",
+        {"id": "orders", "title": "订单", "name": "orders", "group": "交易", "x": 408, "y": 480,
          "fields": [{"name": "id", "type": "BIGINT", "keys": ["PK"]}, {"name": "reader_id", "type": "BIGINT", "keys": ["FK"]}]},
-        {"id": "order_line", "title": "订单项", "name": "order_line", "group": "交易",
+        {"id": "order_line", "title": "订单项", "name": "order_line", "group": "交易", "x": 768, "y": 480,
          "fields": [{"name": "id", "type": "BIGINT", "keys": ["PK"]}, {"name": "order_id", "type": "BIGINT", "keys": ["FK"]}]}
       ],
       "edges": [
+        {"id": "browse-checkout", "from": "browse", "to": "checkout", "label": "有货"},
+        {"id": "checkout-fulfillment", "from": "checkout", "to": "fulfillment", "label": "快递配送"},
+        {"id": "checkout-pickup", "from": "checkout", "to": "pickup", "label": "选择自提", "labelOffset": {"x": 40, "y": 10}},
+        {"id": "browse-alert", "from": "browse", "to": "stock-alert", "label": "缺货", "labelOffset": {"x": 26, "y": 10}},
+        {"id": "checkout-orders", "from": "checkout", "to": "orders", "label": "写入", "labelOffset": {"x": 26, "y": 10}},
         {"id": "order-reader", "from": "orders", "to": "reader", "fromFields": ["reader_id"], "toFields": ["id"], "label": "N → 1"},
         {"id": "line-order", "from": "order_line", "to": "orders", "fromFields": ["order_id"], "toFields": ["id"], "label": "N → 1"}
-      ]
-    },
-    {
-      "id": "modules",
-      "title": "业务流程",
-      "kind": "model",
-      "nodes": [
-        {"id": "browse", "title": "浏览书目", "group": "读者", "rows": ["搜索", "查看书籍"], "description": "读者检查库存和售价。"},
-        {"id": "checkout", "title": "下单", "group": "交易", "rows": ["确认书籍", "提交订单"],
-         "screenshots": [{"src": "checkout.webp", "caption": "确认订单页面 · 示例"}]},
-        {"id": "fulfillment", "title": "履约", "group": "仓储", "rows": ["备货", "发货"], "x": 672, "y": 233}
-      ],
-      "edges": [
-        {"id": "browse-checkout", "from": "browse", "to": "checkout", "label": "选择书籍"},
-        {"id": "checkout-fulfillment", "from": "checkout", "to": "fulfillment", "label": "生成订单"}
       ]
     }
   ]
